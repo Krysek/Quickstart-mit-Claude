@@ -39,6 +39,10 @@ theme:
         icon: material/weather-sunny
         name: Helles Design
 
+extra_javascript:
+  # Lesbare else-Beschriftungen in Sequenzdiagrammen (dunkles Design).
+  - javascripts/mermaid-farben.js
+
 nav:
   - Start: index.md
   - Architektur und Abläufe: architecture.md

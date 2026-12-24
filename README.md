@@ -94,6 +94,7 @@ GitHub direkt darstellt. Sie entstehen so:
 |---|---|
 | [`docs/architecture.md`](docs/architecture.md) | von Hand gepflegt, einzige Quelle aller Diagramme |
 | `docs/index.md`, `docs/api/*.md` | **erzeugt** mit `tools/gen_docs.py` aus den Vorlagen in `doc_templates/` |
+| `docs/javascripts/mermaid-farben.js` | von Hand gepflegt, macht Diagramm-Beschriftungen auf der Website im dunklen Design lesbar |
 
 Der Generator liest die Docstrings und Type Hints aus dem Quelltext und fügt die
 Diagramme aus `docs/architecture.md` sowie die Tabellen zu Steuerung und Punkten
@@ -198,7 +199,8 @@ bis zum Minimum von 80 ms.
 ├── docs/                           # Dokumentation, direkt auf GitHub lesbar
 │   ├── index.md                    # Startseite (erzeugt)
 │   ├── architecture.md             # alle Diagramme (Mermaid), von Hand gepflegt
-│   └── api/                        # API-Referenz pro Modul (erzeugt)
+│   ├── api/                        # API-Referenz pro Modul (erzeugt)
+│   └── javascripts/                # Farbkorrektur für Diagramme auf der Website
 ├── doc_templates/                  # Vorlagen für die erzeugten Seiten in docs/
 ├── tools/gen_docs.py               # erzeugt docs/ aus Vorlagen und Quelltext
 ├── mkdocs.yml                      # Konfiguration der Dokumentations-Website
