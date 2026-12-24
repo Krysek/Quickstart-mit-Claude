@@ -94,7 +94,7 @@ GitHub direkt darstellt. Sie entstehen so:
 |---|---|
 | [`docs/architecture.md`](docs/architecture.md) | von Hand gepflegt, einzige Quelle aller Diagramme |
 | `docs/index.md`, `docs/api/*.md` | **erzeugt** mit `tools/gen_docs.py` aus den Vorlagen in `doc_templates/` |
-| `docs/javascripts/mermaid-farben.js` | von Hand gepflegt, macht Diagramm-Beschriftungen auf der Website im dunklen Design lesbar |
+| `docs/javascripts/mermaid-farben.js` | von Hand gepflegt, macht Beschriftungen und Pfeilspitzen der Sequenzdiagramme auf der Website im dunklen Design sichtbar |
 
 Der Generator liest die Docstrings und Type Hints aus dem Quelltext und fügt die
 Diagramme aus `docs/architecture.md` sowie die Tabellen zu Steuerung und Punkten

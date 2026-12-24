@@ -40,7 +40,7 @@ theme:
         name: Helles Design
 
 extra_javascript:
-  # Lesbare else-Beschriftungen in Sequenzdiagrammen (dunkles Design).
+  # Lesbare else-Beschriftungen und Pfeilspitzen in Sequenzdiagrammen (dunkles Design).
   - javascripts/mermaid-farben.js
 
 nav:
