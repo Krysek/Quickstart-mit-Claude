@@ -66,34 +66,76 @@ def anchor(path: str) -> str:
     """Bildet aus einem Pfad wie `model.Game.lock` die Sprungmarke `model-game-lock`.
 
     GitHub schreibt IDs klein, deshalb werden sie hier gleich klein erzeugt.
+
+    Args:
+        path: Pfad des Objekts mit Punkten.
+
+    Returns:
+        Die Sprungmarke in Kleinbuchstaben.
     """
     return path.lower().replace(".", "-")
 
 
 def code_cell(text: str) -> str:
-    """Formatiert Code für eine Tabellenzelle (`|` darf die Zelle nicht teilen)."""
+    """Formatiert Code für eine Tabellenzelle (`|` darf die Zelle nicht teilen).
+
+    Args:
+        text: Der Code.
+
+    Returns:
+        Ein `<code>`-Element oder ein leerer Text, wenn `text` leer ist.
+    """
     return "<code>" + html.escape(text).replace("|", "&#124;") + "</code>" if text else ""
 
 
 def text_cell(text: str) -> str:
-    """Formatiert Fließtext für eine Tabellenzelle (eine Zeile, `|` maskiert)."""
+    """Formatiert Fließtext für eine Tabellenzelle (eine Zeile, `|` maskiert).
+
+    Args:
+        text: Der Fließtext, auch mehrzeilig.
+
+    Returns:
+        Der Text in einer Zeile.
+    """
     return " ".join(text.split()).replace("|", "\\|")
 
 
 def table(header: list[str], rows: list[list[str]]) -> str:
-    """Baut eine Markdown-Tabelle."""
+    """Baut eine Markdown-Tabelle.
+
+    Args:
+        header: Spaltenüberschriften.
+        rows: Zeilen mit je einer Zelle pro Spalte.
+
+    Returns:
+        Die Tabelle als Markdown.
+    """
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
     return "\n".join(lines)
 
 
 def summary(obj: griffe.Object) -> str:
-    """Erste Zeile des Docstrings (für Übersichtstabellen)."""
+    """Erste Zeile des Docstrings (für Übersichtstabellen).
+
+    Args:
+        obj: Das von griffe gelesene Objekt.
+
+    Returns:
+        Die erste Zeile oder ein leerer Text ohne Docstring.
+    """
     return obj.docstring.value.split("\n", 1)[0] if obj.docstring else ""
 
 
 def source_link(obj: griffe.Object) -> str:
-    """Link auf die Stelle im Quelltext auf GitHub."""
+    """Link auf die Stelle im Quelltext auf GitHub.
+
+    Args:
+        obj: Das von griffe gelesene Objekt.
+
+    Returns:
+        Der Link als Markdown, außer bei Modulen mit Zeilennummern.
+    """
     assert isinstance(obj.filepath, Path)
     rel = PurePosixPath(obj.filepath.resolve().relative_to(ROOT).as_posix())
     url = REPO_BLOB + quote(str(rel))
@@ -103,7 +145,14 @@ def source_link(obj: griffe.Object) -> str:
 
 
 def documented_members(obj: griffe.Object) -> list[griffe.Object]:
-    """Öffentliche, dokumentierte Mitglieder in Quelltext-Reihenfolge."""
+    """Öffentliche, dokumentierte Mitglieder in Quelltext-Reihenfolge.
+
+    Args:
+        obj: Das Modul oder die Klasse.
+
+    Returns:
+        Die Mitglieder, sortiert nach Zeilennummer.
+    """
     members = []
     for name, member in obj.members.items():
         if member.is_alias or name.startswith("_") or not member.docstring:
@@ -114,12 +163,26 @@ def documented_members(obj: griffe.Object) -> list[griffe.Object]:
 
 
 def is_enum(cls: griffe.Class) -> bool:
-    """True, wenn die Klasse von `Enum` erbt."""
+    """True, wenn die Klasse von `Enum` erbt.
+
+    Args:
+        cls: Die Klasse.
+
+    Returns:
+        True bei einer Aufzählung, sonst False.
+    """
     return any(str(base).split(".")[-1] == "Enum" for base in cls.bases)
 
 
 def is_property(obj: griffe.Object) -> bool:
-    """True für Eigenschaften (`@property`)."""
+    """True für Eigenschaften (`@property`).
+
+    Args:
+        obj: Das von griffe gelesene Objekt.
+
+    Returns:
+        True bei einer Eigenschaft, sonst False.
+    """
     return "property" in obj.labels
 
 
@@ -127,7 +190,14 @@ def is_property(obj: griffe.Object) -> bool:
 
 
 def format_params(params: list[griffe.Parameter]) -> list[str]:
-    """Formatiert Parameter wie im Quelltext (ohne `self`)."""
+    """Formatiert Parameter wie im Quelltext (ohne `self`).
+
+    Args:
+        params: Die Parameter der Funktion.
+
+    Returns:
+        Je Parameter ein Text mit Typ und Standardwert, soweit vorhanden.
+    """
     parts = []
     for p in params:
         if p.name in ("self", "cls"):
@@ -143,7 +213,16 @@ def format_params(params: list[griffe.Parameter]) -> list[str]:
 
 
 def signature(head: str, params: list[str], tail: str = "") -> str:
-    """Setzt eine Signatur zusammen und bricht sie bei Überlänge pro Parameter um."""
+    """Setzt eine Signatur zusammen und bricht sie bei Überlänge pro Parameter um.
+
+    Args:
+        head: Text vor der Klammer.
+        params: Die formatierten Parameter.
+        tail: Text nach der Klammer, z. B. der Rückgabetyp.
+
+    Returns:
+        Die Signatur, ein- oder mehrzeilig.
+    """
     one_line = f"{head}({', '.join(params)}){tail}"
     if len(one_line) <= SIGNATURE_WIDTH or not params:
         return one_line
@@ -152,13 +231,27 @@ def signature(head: str, params: list[str], tail: str = "") -> str:
 
 
 def function_signature(func: griffe.Function) -> str:
-    """Signatur einer Funktion oder Methode."""
+    """Signatur einer Funktion oder Methode.
+
+    Args:
+        func: Die Funktion oder Methode.
+
+    Returns:
+        Die Signatur mit `def` und Rückgabetyp.
+    """
     tail = f" -> {func.returns}" if func.returns is not None else ""
     return signature(f"def {func.name}", format_params(list(func.parameters)), tail)
 
 
 def class_signature(cls: griffe.Class) -> str:
-    """Signatur einer Klasse: Dekoratoren, Name und Parameter des Konstruktors."""
+    """Signatur einer Klasse: Dekoratoren, Name und Parameter des Konstruktors.
+
+    Args:
+        cls: Die Klasse.
+
+    Returns:
+        Die Signatur mit `class`.
+    """
     decorators = "".join(f"@{d.value}\n" for d in cls.decorators)
     init = cls.all_members.get("__init__")
     if isinstance(init, griffe.Function) and not is_enum(cls):
@@ -168,7 +261,14 @@ def class_signature(cls: griffe.Class) -> str:
 
 
 def code_block(code: str) -> str:
-    """Python-Codeblock."""
+    """Python-Codeblock.
+
+    Args:
+        code: Der Python-Code.
+
+    Returns:
+        Der Codeblock als Markdown.
+    """
     return f"```python\n{code}\n```"
 
 
@@ -176,7 +276,18 @@ def code_block(code: str) -> str:
 
 
 def render_docstring(obj: griffe.Object, skip: tuple[str, ...] = ()) -> str:
-    """Wandelt einen Google-Docstring in Markdown um (Text, Hinweise, Tabellen)."""
+    """Wandelt einen Google-Docstring in Markdown um (Text, Hinweise, Tabellen).
+
+    Args:
+        obj: Das von griffe gelesene Objekt.
+        skip: Arten von Abschnitten, die ausgelassen werden.
+
+    Returns:
+        Das Markdown oder ein leerer Text ohne Docstring.
+
+    Raises:
+        ValueError: Wenn der Docstring einen nicht unterstützten Abschnitt enthält.
+    """
     if not obj.docstring:
         return ""
     blocks = []
@@ -212,7 +323,15 @@ def render_docstring(obj: griffe.Object, skip: tuple[str, ...] = ()) -> str:
 
 
 def render_function(func: griffe.Function, level: int) -> str:
-    """Abschnitt für eine Methode oder Funktion."""
+    """Abschnitt für eine Methode oder Funktion.
+
+    Args:
+        func: Die Funktion oder Methode.
+        level: Ebene der Überschrift (Anzahl der `#`).
+
+    Returns:
+        Der Abschnitt als Markdown.
+    """
     return "\n\n".join(filter(None, [
         f'<a id="{anchor(func.path)}"></a>',
         f"{'#' * level} `{func.name}()`",
@@ -223,7 +342,15 @@ def render_function(func: griffe.Function, level: int) -> str:
 
 
 def render_property(attr: griffe.Attribute, level: int) -> str:
-    """Abschnitt für eine Eigenschaft (`@property`)."""
+    """Abschnitt für eine Eigenschaft (`@property`).
+
+    Args:
+        attr: Die Eigenschaft.
+        level: Ebene der Überschrift (Anzahl der `#`).
+
+    Returns:
+        Der Abschnitt als Markdown.
+    """
     return "\n\n".join(filter(None, [
         f'<a id="{anchor(attr.path)}"></a>',
         f"{'#' * level} `{attr.name}` (Eigenschaft)",
@@ -234,7 +361,15 @@ def render_property(attr: griffe.Attribute, level: int) -> str:
 
 
 def render_class(cls: griffe.Class, level: int) -> str:
-    """Abschnitt für eine Klasse mit Konstruktor, Werten, Eigenschaften und Methoden."""
+    """Abschnitt für eine Klasse mit Konstruktor, Werten, Eigenschaften und Methoden.
+
+    Args:
+        cls: Die Klasse.
+        level: Ebene der Überschrift (Anzahl der `#`).
+
+    Returns:
+        Der Abschnitt als Markdown.
+    """
     parts = [
         f'<a id="{anchor(cls.path)}"></a>',
         f"{'#' * level} Klasse `{cls.name}`",
@@ -259,7 +394,15 @@ def render_class(cls: griffe.Class, level: int) -> str:
 
 
 def render_attribute(attr: griffe.Attribute, level: int) -> str:
-    """Abschnitt für eine dokumentierte Modulvariable (z. B. einen Typ-Alias)."""
+    """Abschnitt für eine dokumentierte Modulvariable (z. B. einen Typ-Alias).
+
+    Args:
+        attr: Die Modulvariable.
+        level: Ebene der Überschrift (Anzahl der `#`).
+
+    Returns:
+        Der Abschnitt als Markdown.
+    """
     annotation = f": {attr.annotation}" if attr.annotation is not None else ""
     return "\n\n".join(filter(None, [
         f'<a id="{anchor(attr.path)}"></a>',
@@ -271,7 +414,14 @@ def render_attribute(attr: griffe.Attribute, level: int) -> str:
 
 
 def kind_label(obj: griffe.Object) -> str:
-    """Deutsche Bezeichnung der Art eines Objekts."""
+    """Deutsche Bezeichnung der Art eines Objekts.
+
+    Args:
+        obj: Das von griffe gelesene Objekt.
+
+    Returns:
+        Die Bezeichnung, z. B. `Klasse` oder `Funktion`.
+    """
     if isinstance(obj, griffe.Class):
         return "Aufzählung" if is_enum(obj) else "Klasse"
     if isinstance(obj, griffe.Function):
@@ -282,7 +432,14 @@ def kind_label(obj: griffe.Object) -> str:
 
 
 def render_module(module: griffe.Module) -> str:
-    """Komplette API-Doku eines Moduls: Beschreibung, Übersicht, alle Mitglieder."""
+    """Komplette API-Doku eines Moduls: Beschreibung, Übersicht, alle Mitglieder.
+
+    Args:
+        module: Das Modul.
+
+    Returns:
+        Die API-Doku als Markdown.
+    """
     members = documented_members(module)
     rows = [[f"[`{m.name}`](#{anchor(m.path)})", kind_label(m), text_cell(summary(m))] for m in members]
     parts = [
@@ -304,7 +461,14 @@ def render_module(module: griffe.Module) -> str:
 
 
 def known_paths(module: griffe.Module) -> set[str]:
-    """Alle Pfade, die in der API-Doku eine Sprungmarke bekommen."""
+    """Alle Pfade, die in der API-Doku eine Sprungmarke bekommen.
+
+    Args:
+        module: Das Modul.
+
+    Returns:
+        Die Pfade des Moduls, seiner Mitglieder und der Mitglieder seiner Klassen.
+    """
     paths = {module.path}
     for member in documented_members(module):
         paths.add(member.path)
@@ -317,7 +481,17 @@ def known_paths(module: griffe.Module) -> set[str]:
 
 
 def read_snippet(spec: str) -> str:
-    """Liest `datei:abschnitt` (oder die ganze Datei) relativ zum Projektordner."""
+    """Liest `datei:abschnitt` (oder die ganze Datei) relativ zum Projektordner.
+
+    Args:
+        spec: Dateipfad, optional mit `:abschnitt`.
+
+    Returns:
+        Der Text ohne die Markierungszeilen.
+
+    Raises:
+        ValueError: Wenn der Abschnitt fehlt oder nicht eindeutig ist.
+    """
     file, _, section = spec.partition(":")
     lines = (ROOT / file).read_text(encoding="utf-8").splitlines()
     if section:
@@ -330,7 +504,19 @@ def read_snippet(spec: str) -> str:
 
 
 def link_crossrefs(text: str, page: str, targets: set[str]) -> str:
-    """Ersetzt `[text][modul.pfad]` durch relative Links auf die API-Seiten."""
+    """Ersetzt `[text][modul.pfad]` durch relative Links auf die API-Seiten.
+
+    Args:
+        text: Das Markdown der Seite.
+        page: Pfad der Seite relativ zu docs/.
+        targets: Alle Pfade mit einer Sprungmarke.
+
+    Returns:
+        Der Text mit ersetzten Querverweisen.
+
+    Raises:
+        ValueError: Wenn ein Querverweis auf ein unbekanntes Ziel zeigt.
+    """
     def replace(match: re.Match[str]) -> str:
         label, path = match.groups()
         if path not in targets:
@@ -357,7 +543,15 @@ def link_crossrefs(text: str, page: str, targets: set[str]) -> str:
 
 
 def generate() -> dict[Path, str]:
-    """Erzeugt den Inhalt aller Dateien in docs/, die aus Vorlagen entstehen."""
+    """Erzeugt den Inhalt aller Dateien in docs/, die aus Vorlagen entstehen.
+
+    Returns:
+        Zu jedem Dateipfad in docs/ der erzeugte Inhalt.
+
+    Raises:
+        ValueError: Wenn eine Vorlage ein unbekanntes Modul, einen unbekannten Abschnitt oder
+            Querverweis nennt oder ein Docstring nicht unterstützt wird.
+    """
     loader = griffe.GriffeLoader(search_paths=[str(SRC)], docstring_parser=PARSER)
     modules: dict[str, griffe.Module] = {}
     for name in PAGES:
@@ -388,7 +582,11 @@ def generate() -> dict[Path, str]:
 
 
 def main() -> int:
-    """Schreibt oder prüft die erzeugten Dateien."""
+    """Schreibt oder prüft die erzeugten Dateien.
+
+    Returns:
+        Exit-Code, 0 bei Erfolg und 1, wenn bei `--check` Dateien veraltet sind.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--check", action="store_true",
                         help="nichts schreiben, nur prüfen, ob docs/ aktuell ist")

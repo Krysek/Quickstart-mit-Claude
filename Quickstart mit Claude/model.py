@@ -80,11 +80,19 @@ class Piece:
         Args:
             dx: Verschiebung in Spalten (negativ = nach links).
             dy: Verschiebung in Zeilen (positiv = nach unten).
+
+        Returns:
+            Ein neuer Stein; der ursprüngliche bleibt unverändert.
         """
         return Piece(self.shape, self.x + dx, self.y + dy)
 
     def rotated(self) -> "Piece":
-        """Gibt den um 90° im Uhrzeigersinn gedrehten Stein zurück."""
+        """Gibt den um 90° im Uhrzeigersinn gedrehten Stein zurück.
+
+        Returns:
+            Ein neuer Stein an derselben Position; der ursprüngliche bleibt
+                unverändert.
+        """
         return Piece(tuple(zip(*self.shape[::-1])), self.x, self.y)
 
 
@@ -141,7 +149,11 @@ class Board:
                 self._grid[r][c] = 1
 
     def full_rows(self) -> list[int]:
-        """Gibt die Zeilennummern aller vollständig belegten Reihen zurück."""
+        """Gibt die Zeilennummern aller vollständig belegten Reihen zurück.
+
+        Returns:
+            Zeilennummern von oben nach unten; leer, wenn keine Reihe voll ist.
+        """
         return [r for r, row in enumerate(self._grid) if all(row)]
 
     def remove_rows(self, rows: list[int]) -> None:
@@ -177,7 +189,11 @@ class Bag:
         self._items: list[Shape] = []
 
     def take(self) -> Shape:
-        """Zieht die nächste Form; ein leerer Beutel wird neu gefüllt und gemischt."""
+        """Zieht die nächste Form; ein leerer Beutel wird neu gefüllt und gemischt.
+
+        Returns:
+            Die gezogene Form.
+        """
         if not self._items:
             self._items = list(self._shapes)
             self._rng.shuffle(self._items)
@@ -207,8 +223,10 @@ class Game:
     [`finish_clear`][model.Game.finish_clear] entfernt sie. Dazwischen kann
     die Oberfläche eine Animation abspielen.
 
-    Der Spielzustand ist nur lesbar (Properties); ändern lässt er sich
-    ausschließlich über die Aktionen, damit die Regeln immer gelten.
+    Der Spielzustand ist über Properties lesbar und ändert sich über die
+    Methoden des Spiels. Ausnahme: `board` gibt das veränderliche Spielfeld
+    selbst zurück. Von außen sollte es nur gelesen werden, damit die Regeln
+    immer gelten.
     """
 
     def __init__(self, board: Board | None = None, bag: Bag | None = None) -> None:
@@ -278,7 +296,11 @@ class Game:
         return max(MIN_DELAY_MS, START_DELAY_MS - (self._level - 1) * DELAY_STEP_MS)
 
     def _spawn_piece(self) -> Piece:
-        """Erzeugt den nächsten Stein oben in der Mitte und zieht einen neuen."""
+        """Erzeugt den nächsten Stein oben in der Mitte und zieht einen neuen.
+
+        Returns:
+            Der Stein an seiner Startposition.
+        """
         shape = self._next_shape
         self._next_shape = self._bag.take()
         return Piece(shape, (self._board.cols - len(shape[0])) // 2, 0)
@@ -293,7 +315,14 @@ class Game:
             self._state = GameState.GAME_OVER
 
     def _try(self, piece: Piece) -> bool:
-        """Übernimmt `piece` als fallenden Stein, falls er Platz hat."""
+        """Übernimmt `piece` als fallenden Stein, falls er Platz hat.
+
+        Args:
+            piece: Der Stein an der gewünschten Position.
+
+        Returns:
+            True, wenn der Stein übernommen wurde, sonst False.
+        """
         if self._state is not GameState.PLAYING or self._board.collides(piece):
             return False
         self._piece = piece
@@ -404,6 +433,9 @@ class Game:
         """Gibt den Stein an der Position zurück, an der er landen würde.
 
         Wird für den Umriss ("Ghost") genutzt, der die Landeposition anzeigt.
+
+        Returns:
+            Ein neuer Stein an der Landeposition; der fallende bleibt unverändert.
         """
         piece = self._piece
         while not self._board.collides(piece.moved(0, 1)):

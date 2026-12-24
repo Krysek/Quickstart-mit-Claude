@@ -79,7 +79,7 @@ classDiagram
             +remove_rows(rows)
         }
         class Bag {
-            -tuple _shapes
+            -Sequence _shapes
             -Random _rng
             -list _items
             +take() tuple
@@ -223,7 +223,8 @@ Die Klassen verteilen sich auf fünf Module:
 - **Zustand ist gekapselt.** Veränderlicher Zustand liegt in `_`-Attributen
   (im Diagramm mit `-`); nach außen gibt es nur lesende Properties (ohne
   Typ davor, z. B. `score int`). `Board.grid` liefert eine unveränderliche
-  Kopie. Ändern lässt sich das Spiel nur über seine Aktionen.
+  Kopie. `Game.board` gibt dagegen das veränderliche `Board` selbst zurück;
+  außerhalb von `Game` wird es nur gelesen, damit die Regeln immer gelten.
 - **Abhängigkeiten werden übergeben.** `Game` bekommt `Board` und `Bag`,
   die `TetrisApp` bekommt `Renderer` und `PauseMenu` optional über den
   Konstruktor (im Diagramm `o--`). Ohne Angabe legen sie Standardobjekte an.
@@ -304,7 +305,6 @@ sequenceDiagram
     Note over G: state = CLEARING
     G-->>App: True
     App->>App: start_clear_animation()
-    App->>Tk: after_cancel(_job)
     App->>A: ClearAnimation(game.clearing, cols)
     loop solange step() eine Wartezeit liefert
         App->>A: step()
@@ -353,7 +353,7 @@ sequenceDiagram
     else Leertaste
         App->>G: hard_drop()
         G-->>App: True bei vollen Reihen
-        Note over App,G: volle Reihen: start_clear_animation()<br/>wie im Spieltakt, statt draw()
+        Note over App,G: volle Reihen: start_clear_animation()<br/>wie im Spieltakt, statt draw(),<br/>vorher after_cancel(_job)
     end
     App->>R: draw(game, menu, anim)
 ```
@@ -365,7 +365,9 @@ zeichnet danach immer neu, auch wenn sich nichts geändert hat.
 ## Grober Ablauf
 
 Aktivitätsdiagramm (Ersatz): Nach dem Start übernimmt die Tk-Ereignisschleife. Sie ruft drei Callbacks der
-`TetrisApp` auf, die sich über Timer (`root.after`) wieder anmelden.
+`TetrisApp` auf: `tick()` und `animate_clear()` über Timer, die sie mit
+`root.after` selbst wieder anmelden, und `on_key()` bei jedem Tastendruck
+(einmalig mit `root.bind` angemeldet).
 
 <!-- --8<-- [start:ablauf] -->
 ```mermaid
@@ -447,6 +449,7 @@ flowchart TD
     menu --> m1["↑ ↓: menu.up() / menu.down()"]
     menu --> m2["Enter / Leer: select_menu_item()<br/>Weiter · Neustart · Beenden"]
     menu --> m3["Esc / P: menu.close()"]
+    menu --> m4["R: new_game()"]
     paused -->|nein| r{"R?"}
     r -->|ja| ng["new_game()"]
     r -->|nein| blocked{"state ≠ PLAYING?"}

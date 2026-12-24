@@ -18,7 +18,11 @@ I_SHAPE, O_SHAPE, T_SHAPE = SHAPES[0], SHAPES[1], SHAPES[2]
 
 
 def new_game() -> Game:
-    """Erzeugt ein Spiel mit festem Zufall, damit die Tests reproduzierbar sind."""
+    """Erzeugt ein Spiel mit festem Zufall, damit die Tests reproduzierbar sind.
+
+    Returns:
+        Ein neues Spiel mit immer gleicher Steinfolge.
+    """
     return Game(bag=Bag(rng=random.Random(0)))
 
 

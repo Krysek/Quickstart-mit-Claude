@@ -72,7 +72,6 @@ sequenceDiagram
     Note over G: state = CLEARING
     G-->>App: True
     App->>App: start_clear_animation()
-    App->>Tk: after_cancel(_job)
     App->>A: ClearAnimation(game.clearing, cols)
     loop solange step() eine Wartezeit liefert
         App->>A: step()
@@ -101,6 +100,7 @@ flowchart TD
     menu --> m1["↑ ↓: menu.up() / menu.down()"]
     menu --> m2["Enter / Leer: select_menu_item()<br/>Weiter · Neustart · Beenden"]
     menu --> m3["Esc / P: menu.close()"]
+    menu --> m4["R: new_game()"]
     paused -->|nein| r{"R?"}
     r -->|ja| ng["new_game()"]
     r -->|nein| blocked{"state ≠ PLAYING?"}
@@ -138,7 +138,7 @@ sequenceDiagram
     else Leertaste
         App->>G: hard_drop()
         G-->>App: True bei vollen Reihen
-        Note over App,G: volle Reihen: start_clear_animation()<br/>wie im Spieltakt, statt draw()
+        Note over App,G: volle Reihen: start_clear_animation()<br/>wie im Spieltakt, statt draw(),<br/>vorher after_cancel(_job)
     end
     App->>R: draw(game, menu, anim)
 ```

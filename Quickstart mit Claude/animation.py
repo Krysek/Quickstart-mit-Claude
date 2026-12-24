@@ -74,6 +74,9 @@ class ClearAnimation:
 
         Args:
             col: Spalte im Spielfeld.
+
+        Returns:
+            True, wenn die Spalte schon aufgelöst ist, sonst False.
         """
         left = (self.cols - 1) // 2 - col
         right = col - self.cols // 2

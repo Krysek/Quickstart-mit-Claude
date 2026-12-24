@@ -87,7 +87,7 @@ Bereitet die Animation vor; den ersten Schritt macht `step()`.
 | `rows` | <code>list[int]</code> | erforderlich | Zeilennummern der vollen Reihen. |
 | `cols` | <code>int</code> | erforderlich | Breite des Spielfelds in Zellen. |
 
-[Quelltext: `animation.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/animation.py#L11-L80)
+[Quelltext: `animation.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/animation.py#L11-L83)
 
 <a id="animation-clearanimation-flash"></a>
 
@@ -136,4 +136,10 @@ Gibt True zurück, wenn die Spalte schon aufgelöst ist.
 |---|---|---|---|
 | `col` | <code>int</code> | erforderlich | Spalte im Spielfeld. |
 
-[Quelltext: `animation.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/animation.py#L72-L80)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>bool</code> | True, wenn die Spalte schon aufgelöst ist, sonst False. |
+
+[Quelltext: `animation.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/animation.py#L72-L83)

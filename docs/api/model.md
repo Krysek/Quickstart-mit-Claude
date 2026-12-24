@@ -74,7 +74,7 @@ Bewegung erst ausprobieren und dann übernehmen kann.
 | `x` | <code>int</code> | Spalte der linken oberen Ecke von `shape`. |
 | `y` | <code>int</code> | Zeile der linken oberen Ecke von `shape`. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L48-L88)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L48-L96)
 
 <a id="model-piece-cells"></a>
 
@@ -111,7 +111,13 @@ Gibt einen um `dx` Spalten und `dy` Zeilen verschobenen Stein zurück.
 | `dx` | <code>int</code> | erforderlich | Verschiebung in Spalten (negativ = nach links). |
 | `dy` | <code>int</code> | erforderlich | Verschiebung in Zeilen (positiv = nach unten). |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L77-L84)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>Piece</code> | Ein neuer Stein; der ursprüngliche bleibt unverändert. |
+
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L77-L87)
 
 <a id="model-piece-rotated"></a>
 
@@ -123,7 +129,13 @@ def rotated() -> Piece
 
 Gibt den um 90° im Uhrzeigersinn gedrehten Stein zurück.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L86-L88)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>Piece</code> | Ein neuer Stein an derselben Position; der ursprüngliche bleibt unverändert. |
+
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L89-L96)
 
 <a id="model-board"></a>
 
@@ -151,7 +163,7 @@ Erzeugt ein leeres Spielfeld.
 | `cols` | <code>int</code> | <code>COLS</code> | Breite in Zellen. |
 | `rows` | <code>int</code> | <code>ROWS</code> | Höhe in Zellen. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L91-L156)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L99-L168)
 
 <a id="model-board-grid"></a>
 
@@ -163,7 +175,7 @@ grid: tuple[tuple[int, ...], ...]
 
 Schreibgeschützte Kopie des Spielfelds: `grid[zeile][spalte]`, 1 = belegt.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L111-L113)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L119-L121)
 
 <a id="model-board-collides"></a>
 
@@ -187,7 +199,7 @@ Prüft, ob ein Stein an seiner Position keinen Platz hätte.
 |---|---|
 | <code>bool</code> | True, wenn ein Block links, rechts oder unten aus dem Spielfeld ragt oder ein belegtes Feld überdeckt, sonst False. Oben darf der Stein über das Spielfeld hinausragen. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L115-L131)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L123-L139)
 
 <a id="model-board-place"></a>
 
@@ -205,7 +217,7 @@ Trägt einen Stein fest ins Spielfeld ein (Teile oberhalb entfallen).
 |---|---|---|---|
 | `piece` | <code>Piece</code> | erforderlich | Der abzusetzende Stein. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L133-L141)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L141-L149)
 
 <a id="model-board-full_rows"></a>
 
@@ -217,7 +229,13 @@ def full_rows() -> list[int]
 
 Gibt die Zeilennummern aller vollständig belegten Reihen zurück.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L143-L145)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>list[int]</code> | Zeilennummern von oben nach unten; leer, wenn keine Reihe voll ist. |
+
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L151-L157)
 
 <a id="model-board-remove_rows"></a>
 
@@ -237,7 +255,7 @@ Oben kommen entsprechend viele leere Reihen dazu.
 |---|---|---|---|
 | `rows` | <code>list[int]</code> | erforderlich | Zeilennummern der zu entfernenden Reihen. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L147-L156)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L159-L168)
 
 <a id="model-bag"></a>
 
@@ -261,7 +279,7 @@ Erzeugt einen leeren Beutel; er wird beim ersten Ziehen gefüllt.
 | `shapes` | <code>Sequence[Shape]</code> | <code>SHAPES</code> | Die Formen, die der Beutel enthält. |
 | `rng` | <code>random.Random &#124; None</code> | <code>None</code> | Zufallsgenerator (z. B. `random.Random(42)` für Tests). |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L159-L184)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L171-L200)
 
 <a id="model-bag-take"></a>
 
@@ -273,7 +291,13 @@ def take() -> Shape
 
 Zieht die nächste Form; ein leerer Beutel wird neu gefüllt und gemischt.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L179-L184)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>Shape</code> | Die gezogene Form. |
+
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L191-L200)
 
 <a id="model-gamestate"></a>
 
@@ -293,7 +317,7 @@ Zustand des Spiels.
 | `CLEARING` | Volle Reihen warten auf [`finish_clear`](#model-game-finish_clear). |
 | `GAME_OVER` | Ein neuer Stein hatte keinen Platz mehr. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L187-L195)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L203-L211)
 
 <a id="model-game"></a>
 
@@ -314,8 +338,10 @@ Zustand `CLEARING` und merkt sich die Reihen in `clearing`. Erst
 [`finish_clear`](#model-game-finish_clear) entfernt sie. Dazwischen kann
 die Oberfläche eine Animation abspielen.
 
-Der Spielzustand ist nur lesbar (Properties); ändern lässt er sich
-ausschließlich über die Aktionen, damit die Regeln immer gelten.
+Der Spielzustand ist über Properties lesbar und ändert sich über die
+Methoden des Spiels. Ausnahme: `board` gibt das veränderliche Spielfeld
+selbst zurück. Von außen sollte es nur gelesen werden, damit die Regeln
+immer gelten.
 
 Startet ein neues Spiel mit dem ersten Stein.
 
@@ -326,7 +352,7 @@ Startet ein neues Spiel mit dem ersten Stein.
 | `board` | <code>Board &#124; None</code> | <code>None</code> | Das Spielfeld; ohne Angabe ein leeres mit `COLS` x `ROWS` Zellen. |
 | `bag` | <code>Bag &#124; None</code> | <code>None</code> | Der 7er-Beutel; ohne Angabe einer mit zufälliger Reihenfolge (für Tests z. B. `Bag(rng=random.Random(0))`). |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L198-L411)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L214-L443)
 
 <a id="model-game-board"></a>
 
@@ -338,7 +364,7 @@ board: Board
 
 Das Spielfeld.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L233-L235)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L251-L253)
 
 <a id="model-game-piece"></a>
 
@@ -350,7 +376,7 @@ piece: Piece
 
 Der aktuell fallende Stein.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L238-L240)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L256-L258)
 
 <a id="model-game-next_shape"></a>
 
@@ -362,7 +388,7 @@ next_shape: Shape
 
 Form des nächsten Steins (für die Vorschau).
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L243-L245)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L261-L263)
 
 <a id="model-game-score"></a>
 
@@ -374,7 +400,7 @@ score: int
 
 Punktestand.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L248-L250)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L266-L268)
 
 <a id="model-game-lines"></a>
 
@@ -386,7 +412,7 @@ lines: int
 
 Anzahl der bisher gelöschten Reihen.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L253-L255)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L271-L273)
 
 <a id="model-game-level"></a>
 
@@ -398,7 +424,7 @@ level: int
 
 Aktuelles Level (steigt alle `LINES_PER_LEVEL` Reihen).
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L258-L260)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L276-L278)
 
 <a id="model-game-state"></a>
 
@@ -410,7 +436,7 @@ state: GameState
 
 Der aktuelle [`GameState`](#model-gamestate).
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L263-L265)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L281-L283)
 
 <a id="model-game-clearing"></a>
 
@@ -422,7 +448,7 @@ clearing: list[int]
 
 Zeilennummern der vollen Reihen im Zustand `CLEARING` (als Kopie).
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L268-L270)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L286-L288)
 
 <a id="model-game-tick_delay"></a>
 
@@ -436,7 +462,7 @@ Wartezeit zwischen zwei Spieltakten in ms.
 
 Beginnt bei 500 ms und sinkt pro Level um 45 ms, aber nie unter 80 ms.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L273-L278)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L291-L296)
 
 <a id="model-game-spawn"></a>
 
@@ -450,7 +476,7 @@ Lässt den nächsten Stein oben in der Mitte erscheinen.
 
 Ist dort kein Platz mehr, wechselt das Spiel zu `GAME_OVER`.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L286-L293)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L308-L315)
 
 <a id="model-game-move"></a>
 
@@ -475,7 +501,7 @@ Verschiebt den fallenden Stein, falls dort Platz ist.
 |---|---|
 | <code>bool</code> | True, wenn der Stein verschoben wurde, sonst False. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L302-L312)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L331-L341)
 
 <a id="model-game-rotate"></a>
 
@@ -497,7 +523,7 @@ versetzt ("Wall Kick"). Klappt keine Variante, bleibt er unverändert.
 |---|---|
 | <code>bool</code> | True, wenn der Stein gedreht wurde, sonst False. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L314-L328)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L343-L357)
 
 <a id="model-game-soft_drop"></a>
 
@@ -515,7 +541,7 @@ Lässt den Stein eine Zeile fallen und gibt dafür 1 Punkt.
 |---|---|
 | <code>bool</code> | True, wenn der Stein gefallen ist, sonst False. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L330-L339)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L359-L368)
 
 <a id="model-game-hard_drop"></a>
 
@@ -535,7 +561,7 @@ Gibt 2 Punkte pro übersprungener Zeile.
 |---|---|
 | <code>bool</code> | True, wenn dadurch Reihen voll sind (siehe [`lock`](#model-game-lock)). |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L341-L354)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L370-L383)
 
 <a id="model-game-step"></a>
 
@@ -553,7 +579,7 @@ Ein Spieltakt: Der Stein fällt eine Zeile oder wird abgesetzt.
 |---|---|
 | <code>bool</code> | True, wenn der Stein abgesetzt wurde und dadurch Reihen voll sind (siehe [`lock`](#model-game-lock)). |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L356-L365)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L385-L394)
 
 <a id="model-game-lock"></a>
 
@@ -574,7 +600,7 @@ Andernfalls erscheint direkt der nächste Stein.
 |---|---|
 | <code>bool</code> | True, wenn Reihen voll sind und auf [`finish_clear`](#model-game-finish_clear) warten. |
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L367-L384)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L396-L413)
 
 <a id="model-game-finish_clear"></a>
 
@@ -589,7 +615,7 @@ Entfernt die vollen Reihen und setzt das Spiel fort.
 Aktualisiert Punkte, Reihenzahl und Level und lässt den nächsten
 Stein erscheinen.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L386-L401)
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L415-L430)
 
 <a id="model-game-ghost"></a>
 
@@ -603,4 +629,10 @@ Gibt den Stein an der Position zurück, an der er landen würde.
 
 Wird für den Umriss ("Ghost") genutzt, der die Landeposition anzeigt.
 
-[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L403-L411)
+**Rückgabe:**
+
+| Typ | Beschreibung |
+|---|---|
+| <code>Piece</code> | Ein neuer Stein an der Landeposition; der fallende bleibt unverändert. |
+
+[Quelltext: `model.py`](https://github.com/Krysek/Quickstart-mit-Claude/blob/main/Quickstart%20mit%20Claude/model.py#L432-L443)

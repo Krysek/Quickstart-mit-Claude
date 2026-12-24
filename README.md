@@ -45,7 +45,7 @@ Entstanden als Quickstart-Projekt zum Programmieren mit
 
 ## 🚀 Starten
 
-Voraussetzung ist **Python 3** mit `tkinter`.
+Voraussetzung ist **Python 3.11** oder neuer mit `tkinter`.
 
 ```bash
 git clone https://github.com/Krysek/Quickstart-mit-Claude.git
@@ -68,6 +68,13 @@ Die Werkzeuge stehen in `requirements-dev.txt` (Installation siehe
 ```bash
 python -m pytest -v                  # Unit-Tests
 ruff check .                         # Docstrings, Typ-Hinweise, Fehlerbehandlung
+python tools/gen_docs.py --check     # passt docs/ zum aktuellen Quelltext?
+```
+
+Typprüfung (im Ordner `Quickstart mit Claude`):
+
+```bash
+mypy --strict model.py menu.py animation.py view.py Quickstart_mit_Claude.py
 ```
 
 Die Tests sind als `unittest`-Klassen geschrieben und laufen deshalb auch ohne
@@ -122,16 +129,11 @@ Lauf öffnen, unter *Artifacts* `dokumentation` herunterladen, entpacken und
 `index.html` öffnen. Die Suche funktioniert dabei nur über `mkdocs serve` oder
 einen Webserver, nicht beim Öffnen per Doppelklick.
 
-Typprüfung (im Ordner `Quickstart mit Claude`):
-
-```bash
-mypy --strict model.py menu.py animation.py view.py Quickstart_mit_Claude.py
-```
-
 ## ✅ Automatische Prüfungen (GitHub Actions)
 
-Bei jedem Push prüft [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
-auf GitHub automatisch:
+Bei jedem Push und Pull Request prüft
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) auf GitHub automatisch
+(im Tab **Actions** auch von Hand startbar):
 
 - die Unit-Tests (pytest) und `mypy --strict` mit Python 3.11, 3.12 und 3.13
 - Docstrings, Typ-Hinweise und Fehlerbehandlung mit Ruff

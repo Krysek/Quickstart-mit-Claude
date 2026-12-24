@@ -123,7 +123,7 @@ class Renderer:
                 self.cell(c, r)
 
     def draw_panel(self, game: Game) -> None:
-        """Zeichnet die Seitenleiste: Vorschau, Punkte und Tastenbelegung.
+        """Zeichnet die Seitenleiste: Vorschau, Punkte, Reihen, Level und Tastenbelegung.
 
         Args:
             game: Das Spiel, dessen Werte gezeigt werden.

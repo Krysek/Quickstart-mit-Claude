@@ -133,7 +133,7 @@ Zeichnet abgesetzte Blöcke, fallenden Stein und dessen Landeposition.
 def draw_panel(game: Game) -> None
 ```
 
-Zeichnet die Seitenleiste: Vorschau, Punkte und Tastenbelegung.
+Zeichnet die Seitenleiste: Vorschau, Punkte, Reihen, Level und Tastenbelegung.
 
 **Parameter:**
 
